@@ -78,13 +78,11 @@ code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: .9em; back
 }
 .toc h2 { font-size: 13px; font-family: var(--sans); letter-spacing: .22em; color: var(--muted); margin: 0 0 16px; font-weight: 500; }
 .toc ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
-.toc li { counter-increment: toc; border-bottom: 1px dotted var(--rule); }
-.toc a {
-  display: grid; grid-template-columns: 2.4em 1fr auto; align-items: baseline; gap: 0 12px;
-  padding: 11px 2px; color: var(--ink); border: 0;
-}
-.toc a::before { content: counter(toc, decimal-leading-zero); font-family: var(--sans); font-size: 12px; color: var(--accent); }
-.toc a > span { grid-column: 3; grid-row: 1; font-size: 12px; color: var(--muted); font-family: var(--sans); text-align: right; white-space: nowrap; }
+.toc li { counter-increment: toc; border-bottom: 1px dotted var(--rule); display: grid; grid-template-columns: 2.4em 1fr auto; align-items: baseline; gap: 0 12px; padding: 11px 2px; }
+.toc li::before { content: counter(toc, decimal-leading-zero); font-family: var(--sans); font-size: 12px; color: var(--accent); }
+.toc li a { color: var(--ink); border: 0; display: contents; }
+.toc li .toc-title { color: var(--ink); }
+.toc li > span { grid-column: 3; font-size: 12px; color: var(--muted); font-family: var(--sans); text-align: right; white-space: nowrap; }
 
 /* ── 章节 ── */
 .chapter { max-width: var(--measure); margin: 0 auto; padding: 0 24px 56px; scroll-margin-top: 74px; }
@@ -186,8 +184,8 @@ tbody tr:hover { background: rgba(154, 116, 51, .05); }
   .topbar { gap: 10px; padding: 10px 16px; }
   .topbar .brand small { display: none; }
   .topbar nav { gap: 12px; font-size: 12px; }
-  .toc a { grid-template-columns: 2.4em 1fr; }
-  .toc a > span { grid-column: 2; grid-row: 2; text-align: left; margin-top: 2px; }
+  .toc li { grid-template-columns: 2.4em 1fr; }
+  .toc li > span { grid-column: 2; text-align: left; margin-top: 2px; white-space: normal; }
   .chapter, .lede, .toc, .appendix { padding-left: 18px; padding-right: 18px; }
   table { display: block; overflow-x: auto; font-size: 13px; }
   th, td { padding: 8px 10px; }
@@ -245,17 +243,17 @@ tbody tr:hover { background: rgba(154, 116, 51, .05); }
 <nav class="toc" aria-label="目录">
   <h2>目录</h2>
   <ol>
-    <li><a href="#c1">先把三个词拆开</a><span>纪元、改元、年号</span></li>
-    <li><a href="#c2">在"建元"之前</a><span>清理背景：早期的纪年长什么样</span></li>
-    <li><a href="#c3">一句话里少了一个"元朔"</a><span>版本比对与文本校勘</span></li>
-    <li><a href="#c4">名字可能是后来补上的</a><span>追记的时点、范围与一件铜器</span></li>
-    <li><a href="#c5">太初之后，制度一帆风顺吗</a><span>改制与"后元"的回退</span></li>
-    <li><a href="#c6">传世年表之外，多出了两年</a><span>本始五年、六年的材料冲突</span></li>
-    <li><a href="#c7">一纸诏书，走了多久</a><span>传播时滞与三种纪年现象</span></li>
-    <li><a href="#c8">被重新安排的"地节元年"</a><span>纪年技术与政治解释的分离</span></li>
-    <li><a href="#c9">不想改元，又不得不改元</a><span>王莽的复合年号与三万六千年</span></li>
-    <li><a href="#c10">既拿好结论，也拿好怀疑</a><span>同一把尺子：为什么有的铭文被信、有的被判伪</span></li>
-    <li><a href="#appendix">附录</a><span>年号总表、术语表、人物表、来源清单</span></li>
+    <li><a href="#c1"><span class="toc-title">先把三个词拆开</span></a><span>纪元、改元、年号</span></li>
+    <li><a href="#c2"><span class="toc-title">在"建元"之前</span></a><span>清理背景：早期的纪年长什么样</span></li>
+    <li><a href="#c3"><span class="toc-title">一句话里少了一个"元朔"</span></a><span>版本比对与文本校勘</span></li>
+    <li><a href="#c4"><span class="toc-title">名字可能是后来补上的</span></a><span>追记的时点、范围与一件铜器</span></li>
+    <li><a href="#c5"><span class="toc-title">太初之后，制度一帆风顺吗</span></a><span>改制与"后元"的回退</span></li>
+    <li><a href="#c6"><span class="toc-title">传世年表之外，多出了两年</span></a><span>本始五年、六年的材料冲突</span></li>
+    <li><a href="#c7"><span class="toc-title">一纸诏书，走了多久</span></a><span>传播时滞与三种纪年现象</span></li>
+    <li><a href="#c8"><span class="toc-title">被重新安排的"地节元年"</span></a><span>纪年技术与政治解释的分离</span></li>
+    <li><a href="#c9"><span class="toc-title">不想改元，又不得不改元</span></a><span>王莽的复合年号与三万六千年</span></li>
+    <li><a href="#c10"><span class="toc-title">既拿好结论，也拿好怀疑</span></a><span>同一把尺子：为什么有的铭文被信、有的被判伪</span></li>
+    <li><a href="#appendix"><span class="toc-title">附录</span></a><span>年号总表、术语表、人物表、来源清单</span></li>
   </ol>
 </nav>
 
