@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《建元与改元》十幕立体导读：沿时间、证据与解释，重走西汉新莽年号研究。">
+  <meta name="theme-color" content="#0b1420">
+  <title>时间如何被命名｜《建元与改元》立体导读</title>
+  <!-- Three.js is included under the MIT License. Copyright © 2010-2025 three.js authors. https://threejs.org -->
+  <style>/* INLINE_STYLE */</style>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <a class="brand" href="#scene-0" aria-label="回到第一幕">
+        <span class="seal">元</span>
+        <span><strong>时间如何被命名</strong><small>《建元与改元》十幕立体导读</small></span>
+      </a>
+      <nav class="book-nav" aria-label="按书阅读">
+        <label for="chapter-select">跟书按图索骥</label>
+        <select id="chapter-select"></select>
+      </nav>
+      <div class="top-actions">
+        <button id="glossary-button" class="icon-button" type="button">人物 · 年号</button>
+        <button id="source-button" class="icon-button" type="button">本幕证据 <span id="source-count">0</span></button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="story-panel" aria-live="polite">
+        <div class="act-line"><span id="act-badge">导读</span><span id="book-location">读前准备</span></div>
+        <h1 id="scene-title">年号，不只是年份的名字</h1>
+        <p id="scene-question" class="question"></p>
+        <div class="narration-wrap">
+          <p id="narration" class="narration"></p>
+          <span id="step-count" class="step-count">1 / 3</span>
+        </div>
+        <div class="takeaway">
+          <span>带走的判断</span>
+          <p id="takeaway"></p>
+        </div>
+        <div class="legend" aria-label="证据分层图例">
+          <span><i class="dot primary"></i>传世原典</span>
+          <span><i class="dot artifact"></i>出土材料</span>
+          <span><i class="dot author"></i>辛德勇观点</span>
+          <span><i class="dot research"></i>后续研究</span>
+        </div>
+        <button id="open-evidence" class="text-button" type="button">查看本幕原文与推理 →</button>
+      </aside>
+
+      <section id="stage" class="stage" aria-label="三维时间场景">
+        <div id="webgl" class="webgl"></div>
+        <div id="fallback" class="fallback" hidden></div>
+        <div class="stage-heading">
+          <span id="visual-kicker">一幅可检查的视觉论证</span>
+          <span id="visual-warning" class="visual-warning">场景为示意，证据以原文为准</span>
+        </div>
+        <div class="stage-help">拖动旋转 · 滚轮缩放 · 点击发光节点</div>
+        <div class="scene-caption">
+          <span id="caption-index">01</span>
+          <p id="caption-text"></p>
+        </div>
+        <button id="reset-camera" class="camera-button" type="button">重置视角</button>
+      </section>
+
+      <aside id="evidence-panel" class="evidence-panel" aria-label="本幕证据" inert>
+        <div class="panel-heading">
+          <div><small>EVIDENCE DESK</small><h2>本幕证据台</h2></div>
+          <button id="close-evidence" class="close-button" type="button" aria-label="关闭证据面板">×</button>
+        </div>
+        <p class="panel-intro">原文、作者解释与后续研究分栏呈现。金色虚线不等于史实。</p>
+        <div id="evidence-list" class="evidence-list"></div>
+      </aside>
+    </main>
+
+    <section class="transport" aria-label="自动播放控制">
+      <button id="play-button" class="play-button" type="button"><span id="play-icon">▶</span><span id="play-label">自动播放</span></button>
+      <button id="prev-button" class="step-button" type="button" aria-label="上一幕">←</button>
+      <input id="progress" type="range" min="0" max="29" value="0" aria-label="播放进度">
+      <button id="next-button" class="step-button" type="button" aria-label="下一幕">→</button>
+      <select id="speed" aria-label="播放速度"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select>
+      <span id="time-label" class="time-label">01 / 10</span>
+    </section>
+
+    <section class="chapter-map" aria-labelledby="map-title">
+      <div class="map-heading"><h2 id="map-title">全书十幕</h2><span>点击任意一幕直接进入；自动播放与跟书阅读共用同一条内容主线。</span></div>
+      <div id="chapter-grid" class="chapter-grid"></div>
+    </section>
+
+    <footer class="footer">
+      <p><strong>阅读提示：</strong>本页是辛德勇《建元与改元：西汉新莽年号研究》的导读，不替代原书。场景中的空间、色彩与动画均为解释性设计；学术异议与待核问题保留在证据台内。</p>
+      <p>原典：〈史记·封禅书〉〈汉书·武帝纪／律历志〉〈后汉书·隗嚣传〉｜研究：北大中国古代史研究中心、李雨晴（2025）等。单文件离线可用。</p>
+    </footer>
+  </div>
+
+  <dialog id="glossary-dialog">
+    <div class="dialog-heading"><div><small>WHO & WHAT</small><h2>人物与年号速查</h2></div><button id="close-glossary" class="close-button" aria-label="关闭速查">×</button></div>
+    <p>先认人，再看证据。这里不要求背年号，只需知道“谁在何时提出了什么问题”。</p>
+    <div class="tabs" role="tablist"><button id="people-tab" role="tab" aria-selected="true">关键人物</button><button id="terms-tab" role="tab" aria-selected="false">核心概念</button></div>
+    <div id="glossary-content" class="glossary-content"></div>
+  </dialog>
+
+  <script>/* INLINE_APP */</script>
+</body>
+</html>
