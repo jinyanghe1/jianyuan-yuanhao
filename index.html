@@ -21,7 +21,7 @@
   --blue: #35566f;
   --serif: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", "SimSun", serif;
   --sans: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --measure: 40rem;
+  --measure: 44rem;
 }
 
 * { box-sizing: border-box; }
@@ -79,9 +79,12 @@ code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: .9em; back
 .toc h2 { font-size: 13px; font-family: var(--sans); letter-spacing: .22em; color: var(--muted); margin: 0 0 16px; font-weight: 500; }
 .toc ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
 .toc li { counter-increment: toc; border-bottom: 1px dotted var(--rule); }
-.toc a { display: flex; align-items: baseline; gap: 12px; padding: 11px 2px; color: var(--ink); border: 0; width: 100%; }
-.toc a::before { content: counter(toc, decimal-leading-zero); font-family: var(--sans); font-size: 12px; color: var(--accent); min-width: 22px; }
-.toc a span { margin-left: auto; font-size: 12px; color: var(--muted); font-family: var(--sans); text-align: right; white-space: nowrap; }
+.toc a {
+  display: grid; grid-template-columns: 2.4em 1fr auto; align-items: baseline; gap: 0 12px;
+  padding: 11px 2px; color: var(--ink); border: 0;
+}
+.toc a::before { content: counter(toc, decimal-leading-zero); font-family: var(--sans); font-size: 12px; color: var(--accent); }
+.toc a > span { font-size: 12px; color: var(--muted); font-family: var(--sans); text-align: right; white-space: nowrap; }
 
 /* ── 章节 ── */
 .chapter { max-width: var(--measure); margin: 0 auto; padding: 0 24px 56px; scroll-margin-top: 74px; }
@@ -183,8 +186,8 @@ tbody tr:hover { background: rgba(154, 116, 51, .05); }
   .topbar { gap: 10px; padding: 10px 16px; }
   .topbar .brand small { display: none; }
   .topbar nav { gap: 12px; font-size: 12px; }
-  .toc a { flex-direction: column; gap: 2px; }
-  .toc a span { margin-left: 34px; text-align: left; }
+  .toc a { grid-template-columns: 2.4em 1fr; }
+  .toc a > span { grid-column: 2; text-align: left; margin-top: 2px; }
   .chapter, .lede, .toc, .appendix { padding-left: 18px; padding-right: 18px; }
   table { display: block; overflow-x: auto; font-size: 13px; }
   th, td { padding: 8px 10px; }
